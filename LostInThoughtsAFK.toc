@@ -1,10 +1,14 @@
 ## Interface: 120107, 16001
 ## Title: LostInThoughtsAFK
 ## Notes: Tracks AFK and disconnect timers with a repeating alarm and optional DumbListings Auction House integration.
-## Author: LostInThoughtsAFK
-## Version: 1.0.0
+## Author: lamecode
+## Version: 1.0.1
 ## SavedVariables: LostInThoughtsAFKDB
 ## OptionalDeps: DumbListings, Jukebobber, LibSharedMedia-3.0
+## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
+## AddonCompartmentFunc: LostInThoughtsAFK_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: LostInThoughtsAFK_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: LostInThoughtsAFK_OnAddonCompartmentLeave
 
 Sounds.lua
 Core.lua

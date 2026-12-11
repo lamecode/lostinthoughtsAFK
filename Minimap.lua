@@ -117,3 +117,30 @@ function ns.BuildMinimapButton()
 
   ns.UpdateMinimapButton()
 end
+
+function LostInThoughtsAFK_OnAddonCompartmentClick(_, buttonName)
+  if buttonName == "LeftButton" and not IsShiftKeyDown() then
+    ns.ToggleEnabled(true)
+  elseif buttonName == "RightButton" and not IsShiftKeyDown() then
+    ns.ToggleAlarm()
+  else
+    ns.OpenSettings()
+  end
+end
+
+function LostInThoughtsAFK_OnAddonCompartmentEnter(_, menuButtonFrame)
+  local st = ns.GetTimerState()
+  GameTooltip:SetOwner(menuButtonFrame, "ANCHOR_LEFT")
+  GameTooltip:SetText("LostInThoughtsAFK")
+  GameTooltip:AddDoubleLine("AFK Timer:", st.enabled and "|cff00ff00ON|r" or "|cffff4444OFF|r")
+  GameTooltip:AddDoubleLine("Disconnect Alarm:", st.alarmEnabled and "|cff00ff00ON|r" or "|cffff4444OFF|r")
+  GameTooltip:AddLine(" ")
+  GameTooltip:AddLine("Left-Click: Toggle AFK Timer", 1, 1, 1)
+  GameTooltip:AddLine("Right-Click: Toggle Disconnect Alarm", 1, 1, 1)
+  GameTooltip:AddLine("Middle/Shift-Click: Open Settings", 1, 1, 1)
+  GameTooltip:Show()
+end
+
+function LostInThoughtsAFK_OnAddonCompartmentLeave()
+  GameTooltip:Hide()
+end
